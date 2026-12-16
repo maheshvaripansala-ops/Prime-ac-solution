@@ -51,6 +51,21 @@
     });
   });
 
+
+  // Package buttons open a pre-filled WhatsApp enquiry directly.
+  // The visitor stays on this page; no scroll to the contact form.
+  document.querySelectorAll(".package-button").forEach(button => {
+    button.addEventListener("click", () => {
+      const packageName = button.dataset.package;
+      const message = [
+        "Hello Prime AC Solution, I am interested in your " + packageName + ".",
+        "Please contact me to discuss the service details and final price for my AC requirements."
+      ].join("\\n");
+      const whatsappURL = "https://wa.me/" + primaryNumber + "?text=" + encodeURIComponent(message);
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  });
+
   // Back-to-top button
   const backTop = document.getElementById("backTop");
   const updateBackTop = () => backTop.classList.toggle("visible", window.scrollY > 650);
